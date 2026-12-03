@@ -4,52 +4,28 @@
 build/
 *.hex
 *.elf
-*.bin
 *.o
-*.a
 *.eep
 *.map
 *.d
 
-# Temporary files
-*.tmp
-*.temp
-*.bak
-*~
-
-# Windows system files
-Thumbs.db
-Desktop.ini
-$RECYCLE.BIN/
-
-# macOS system files
-.DS_Store
-._*
-.AppleDouble/
-
-# IDE and editor settings
-.vscode/
-.idea/
-.history/
-.arduinoIDE/
-
-# Python cache
-__pycache__/
-*.pyc
-.venv/
-venv/
-
-# SolidWorks temporary files
+# SolidWorks temporary and recovery files
 ~$*
-*.swar
+*.[sS][wW][aA][rR]
 
 # PrusaSlicer generated print files
 *.gcode
 *.bgcode
 
+# Windows system files
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+
 # Sensitive information
 .env
-.env.local
 secrets.h
 arduino_secrets.h
-credentials.json
