@@ -1,6 +1,4 @@
-# ========================================
 # Dust Diary - CASA0016
-# ========================================
 
 # Arduino build files
 build/
@@ -17,7 +15,6 @@ build/
 *.tmp
 *.temp
 *.bak
-*.log
 *~
 
 # Windows system files
@@ -36,13 +33,13 @@ $RECYCLE.BIN/
 .history/
 .arduinoIDE/
 
-# Python cache and virtual environments
+# Python cache
 __pycache__/
 *.pyc
 .venv/
 venv/
 
-# SolidWorks temporary and backup files
+# SolidWorks temporary files
 ~$*
 *.swar
 
