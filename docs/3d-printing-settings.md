@@ -1,6 +1,6 @@
 # 3D Printing Settings
 
-The enclosure was developed in SolidWorks and prepared for FDM printing using PrusaSlicer. The final manufacturing files are stored in [hardware/3d-printing/final](../hardware/3d-printing/final/). Editable CAD iterations are retained separately in [hardware/3d-design](../hardware/3d-design/).
+The enclosure was developed in SolidWorks and prepared for FDM printing using PrusaSlicer. The final manufacturing files are stored in [hardware/3d-printing/final](../hardware/3d-printing). Editable CAD iterations are retained separately in [hardware/3d-design](../hardware/3d-design/).
 
 ## Slicer configuration
 
