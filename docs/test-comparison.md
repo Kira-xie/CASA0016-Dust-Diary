@@ -48,5 +48,4 @@ These decisions were informed by prototype observations and engineering consider
 ## Related Documentation
 
 - [Design Process](design-process.md)
-- [Firmware Explanation](firmware-explanation.md)
 - [References](references.md)
