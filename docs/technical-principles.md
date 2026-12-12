@@ -52,4 +52,4 @@ The firmware controls illumination, acquires valid samples, rejects unreliable o
 
 The output is a **relative optical dust index (0–100)** referenced to particular dishes, LED settings and geometry. It is not a mass percentage, particle count or PM2.5 measurement. Particle composition, size, distribution, fingerprints, glass orientation, LED brightness and ambient leakage can change the response. A positive mapping is valid only over the experimentally supported range; a display of 100 means the upper reference has been reached or exceeded, not that the dish is completely covered with dust.
 
-See [component comparisons](test-comparison.md) and [references](references.md).
+See [component comparisons](test-comparison.md).
