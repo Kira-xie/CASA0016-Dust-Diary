@@ -45,13 +45,13 @@ The device also displays a startup greeting, a six-step measurement progress bar
 
 ## Optical Sensing Principle
 
-<img width="1774" height="887" alt="optical-reflection-principle" src="https://github.com/user-attachments/assets/c8dc7d56-6f59-410d-b7ac-f0cfd983fb7e" />
-
 Early transmission tests showed limited contrast between clean and dusty samples, so the design moved towards active reflection and scattering. Two red LEDs illuminate the dish from below, and the central BH1750 measures redirected light. The black cover limits external light, while the fixed dish support maintains the optical geometry.
 
 In this arrangement, a stronger corrected signal is treated as a higher dust index based on the observed response of the prototype. This relationship is specific to the geometry and reference samples, not a universal dust concentration model.
 
 [System architecture](docs/system-architecture.md) · [Calibration notes](tests/calibration.md)
+
+<img width="1774" height="887" alt="optical-reflection-principle" src="https://github.com/user-attachments/assets/c8dc7d56-6f59-410d-b7ac-f0cfd983fb7e" />
 
 ## Measurement and Calibration
 
