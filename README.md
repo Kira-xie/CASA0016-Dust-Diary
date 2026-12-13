@@ -1,4 +1,4 @@
-<img width="626" height="413" alt="oled-neopixel-feedback-states" src="https://github.com/user-attachments/assets/390efe86-1177-4210-aaed-8b0003ace1ad" /># Dust Diary
+# Dust Diary
 
 **A little companion for the dust we usually overlook.**
 
