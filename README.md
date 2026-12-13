@@ -32,8 +32,6 @@ The sample holder accepts a removable, circular transparent plastic Petri dish, 
 
 ## Emotional Feedback
 
-![OLED and NeoPixel feedback states](images/diagrams/oled-neopixel-feedback-states.png)
-
 | Dust index | Expression | NeoPixel |
 | --- | --- | --- |
 | 0–24 | Happy — So fresh! | Green |
