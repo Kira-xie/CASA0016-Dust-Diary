@@ -1,9 +1,3 @@
-# Measurement and Calibration
-
-**Dust Diary · CASA0016 — Connected Sensor Systems · Jiahan Xie**
-
-[Project README](../README.md) · [Earlier technical principles](technical-principles.md) · [Sensor and illumination comparison](test-comparison.md)
-
 ## 1. Measurement scope and firmware versions
 
 Dust Diary uses two red illumination LEDs and a central BH1750 light sensor to detect light redirected by a removable transparent plastic Petri dish. Its output is a relative optical index (0–100), not a measurement of dust mass, particle concentration or airborne PM2.5. The positive mapping is specific to the optical geometry and reference samples.
