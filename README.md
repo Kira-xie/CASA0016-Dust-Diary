@@ -1,16 +1,13 @@
 <h1 align="center">Dust Diary</h1>
 <p align="center"><strong>A little companion for the dust we usually overlook.</strong></p>
-<p align="center">Jiahan Xie · CASA0016 — Making, Designing and Building Connected Sensor Systems<br>
+<p align="center">Jiahan Xie · CASA0016 — Connected Sensor Systems<br>
 MSc Connected Environments · University College London · 2026</p>
 
 <p align="center">
-  <img src="images/final/overall-view-1.jpg" width="48.4%" alt="Final prototype with the light shields closed">
-  <img src="images/final/overall-view-2.jpg" width="49.5%" alt="Final prototype with the light shields open">
+  <img src="images/final/overall-view-1.jpg" width="48.4%" alt="Final red and black ladybird prototype with the light shields closed">
+  <img src="images/final/overall-view-2.jpg" width="49.5%" alt="Final prototype with its light shields open">
 </p>
-
-<p align="center">
-  <em>Final physical prototype — closed for measurement and open for sample access.</em>
-</p>
+<p align="center"><em>Final physical prototype — closed for measurement and open for sample access.</em></p>
 
 <p align="center">
   <a href="#interaction">Interaction</a> ·
@@ -18,43 +15,43 @@ MSc Connected Environments · University College London · 2026</p>
   <a href="#measurement-and-calibration">Calibration</a> ·
   <a href="#hardware-and-electronics">Electronics</a> ·
   <a href="#mechanical-design-and-fabrication">Fabrication</a> ·
-  <a href="#reproduction">Reproduction</a>
-</p>
-
-<h2 align="center">Final Demonstration</h2>
-
-<p align="center">
-  The video demonstrates the complete interaction,
-  from startup calibration and dust measurement
-  to emotional feedback and cleaning celebration.
-</p>
-
-<p align="center">
-  <a href="https://github.com/Kira-xie/CASA0016-Dust-Diary/releases/tag/v1.0.0">
-    <img src="https://img.shields.io/badge/Watch-Final%20Demonstration-C62828?style=for-the-badge&logo=youtube&logoColor=white">
-  </a>
+  <a href="#reproduction">Reproduction</a> ·
+  <a href="#references">References</a>
 </p>
 
 ---
 
+<p align="center"><strong>Final demonstration</strong> · <a href="https://github.com/Kira-xie/CASA0016-Dust-Diary/releases/tag/v1.0.0">View the video release (v1.0.0)</a></p>
+
 ## Project overview
 
-Dust Diary is a ladybird-inspired desktop companion that makes settled dust more noticeable through facial expressions, colour and sound. I wanted to turn an easily overlooked environmental condition into a playful everyday interaction rather than another numerical dashboard.
+Dust Diary is a desktop companion for measuring dust that makes settled dust more noticeable through facial expressions, colour and sound. I wanted to turn an easily overlooked environmental condition into a playful everyday interaction, translating dust that is difficult to see into a visible numerical output.
 
-Two red LEDs illuminate a removable transparent plastic Petri dish. A central BH1750 measures redirected light, and an Arduino Uno converts the corrected signal into a relative optical dust index (0–100). An OLED, eight NeoPixels and a buzzer communicate the result.
+Its core sensing technique is based on light reflection. Two red LEDs illuminate a removable transparent plastic Petri dish. A central BH1750 measures redirected light, and an Arduino Uno converts the corrected signal into a relative optical dust index (0–100). An OLED, eight NeoPixels and a buzzer communicate the result.
 
 **The index describes a relative optical response to settled dust. It is not a measurement of dust mass, airborne PM2.5 or health risk.**
 
 ## Interaction
 
-| Closed optical chamber | Open optical chamber |
-| :---: | :---: |
-| <img src="images/final/top-view-closed.jpg" width="340" alt="Top view with the covers closed"> | <img src="images/final/top-view-open.jpg" width="340" alt="Top view with the covers open"> |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="50%" align="center">Closed optical chamber</th>
+      <th width="50%" align="center">Open optical chamber</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><img src="images/final/top-view-closed.jpg" width="340" alt="Top view with the covers closed"></td>
+      <td align="center"><img src="images/final/top-view-open.jpg" width="340" alt="Top view with the covers open"></td>
+    </tr>
+  </tbody>
+</table>
 
 1. Expose a clean collection dish at a chosen location and record the exposure time.
-2. Insert the sample into the holder and close the light shields.
-3. Wait for the six valid samples to be collected.
-4. Read the locked dust index, facial expression, colour and sound.
+2. With the session-baseline firmware, insert the cleanest known reference dish, close the light shields and switch on the device. The first complete valid measurement establishes the reference.
+3. Replace the reference with the collected sample and close the light shields.
+4. Wait for six valid samples, then read the locked index, expression, colour and sound.
 5. Replace or clean the dish and compare samples collected under comparable conditions.
 
 ### Collection dish
@@ -67,14 +64,39 @@ The prototype uses a removable, circular **transparent plastic Petri dish, appro
   <img src="images/diagrams/oled-neopixel-feedback-states.png" width="740" alt="Illustrative OLED expressions and corresponding NeoPixel colours">
 </p>
 
-| Relative index | OLED message | NeoPixel |
-| --- | --- | --- |
-| 0 to below 25 | Happy — So fresh! | 🟢 Green |
-| 25 to below 50 | Confused — A little dusty... | 🟡 Yellow |
-| 50 to below 75 | Uncomfortable — Achoo! | 🟠 Orange |
-| 75–100 | Miserable — Bath time? | 🔴 Red |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="26%" align="left">Relative index</th>
+      <th width="49%" align="left">OLED message</th>
+      <th width="25%" align="left">NeoPixel</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">0 to below 25</td>
+      <td align="left">Happy — So fresh!</td>
+      <td align="left">🟢 Green</td>
+    </tr>
+    <tr>
+      <td align="left">25 to below 50</td>
+      <td align="left">Confused — A little dusty...</td>
+      <td align="left">🟡 Yellow</td>
+    </tr>
+    <tr>
+      <td align="left">50 to below 75</td>
+      <td align="left">Uncomfortable — Achoo!</td>
+      <td align="left">🟠 Orange</td>
+    </tr>
+    <tr>
+      <td align="left">75–100</td>
+      <td align="left">Miserable — Bath time?</td>
+      <td align="left">🔴 Red</td>
+    </tr>
+  </tbody>
+</table>
 
-The illuminated pixel count increases with the index (one to eight). During measurement, the blue pixels cycle from one to eight and the OLED shows six progress cells corresponding to accepted samples. The archived V7 also includes blinking, curious glances, sneezing, tears and a heart-eyed cleaning celebration.
+The illuminated pixel count increases with the index (one to eight). The use of light and sound as everyday information channels relates to the idea of ambient media described by Ishii and Ullmer (1997). During measurement, the blue pixels cycle from one to eight and the OLED shows six progress cells corresponding to accepted samples. The archived V7 also includes blinking, curious glances, sneezing, tears and a heart-eyed cleaning celebration.
 
 The V7 celebration is triggered after a detected dish change in the same illumination mode when the previous index is at least 50, the new index is at most 25, and the decrease is at least 30 points.
 
@@ -87,9 +109,9 @@ The V7 celebration is triggered after a detected dish change in the same illumin
 </p>
 <p align="center"><em>AI-assisted conceptual illustration of the optical geometry.</em></p>
 
-Initial transmission experiments showed limited contrast between cleaner and dustier samples. I explored reflection and scattering instead. Two red LEDs illuminate the dish from below, while a central BH1750 receives redirected light. The dark chamber reduces external light and the dish holder helps maintain repeatable optical geometry.
+When red light reaches the transparent plastic Petri dish, part of the light is transmitted and part is reflected at its surfaces. A relatively smooth, clean surface produces mainly specular reflection, which follows a defined direction. Dust particles on the surface scatter incident light into multiple directions, some of which reach the centrally positioned BH1750 below the dish (Lilienfeld, 1986).
 
-For this arrangement, a higher corrected signal is mapped to a higher dust index. This is an empirical, geometry-specific relationship rather than a universal property of dust.
+The two red LEDs illuminate the dish obliquely from below, while the central sensor measures light redirected towards it. In the selected optical geometry, a cleaner dish tends to produce a weaker corrected signal, whereas a dustier dish can produce a stronger signal. The dark chamber limits stray light, and the holder keeps the dish in a consistent position. This is a geometry-specific optical response, not a universal relationship between lux and dust mass.
 
 <p align="center">
   <img src="images/optical-chamber.jpg" width="320" alt="Actual optical chamber with the sensor, illumination LEDs and white dish holder">
@@ -102,58 +124,117 @@ Further reading: [Technical principles](docs/technical-principles.md) · [Sensor
 
 ### 1. Ambient-light compensation
 
-Each optical sample uses an OFF–ON–OFF sequence. Background illuminance is interpolated at the LED-ON measurement time:
+Each optical sample uses an OFF–ON–OFF sequence. Background illuminance is estimated by linear interpolation at the LED-ON measurement time:
 
-```text
-w = clamp((tON − tOFF1) / (tOFF2 − tOFF1), 0, 1)
-A = (1 − w) × LOFF1 + w × LOFF2
-Si = LON − A
-```
+$$
+w_i = \operatorname{clamp}\!\left(\frac{t_{\mathrm{ON},i}-t_{\mathrm{OFF1},i}}{t_{\mathrm{OFF2},i}-t_{\mathrm{OFF1},i}},\,0,\,1\right)
+$$
 
-Here `L` is illuminance in lux, `A` is estimated ambient light and `Si` is the corrected signal. Invalid readings, saturation and excessive ambient variation are rejected.
+$$
+A_i = (1-w_i)L_{\mathrm{OFF1},i}+w_i L_{\mathrm{OFF2},i}
+$$
+
+$$
+S_i = L_{\mathrm{ON},i}-A_i
+$$
+
+Here, $L$ is illuminance in lux, $t$ is the measurement time, $A_i$ is estimated ambient illuminance and $S_i$ is the corrected optical signal for one sample. Invalid readings, saturation and excessive ambient variation are rejected. This compensates for slowly varying ambient light, but cannot remove all optical or power-related interference.
 
 ### 2. Repeated measurements
 
-Three rounds of two valid samples produce the mean optical signal before index mapping:
+Three rounds of two valid samples produce the mean corrected signal before index mapping:
 
-```text
-S = (S1 + S2 + S3 + S4 + S5 + S6) / 6
-```
+$$
+S = \frac{1}{6}\sum_{i=1}^{6} S_i
+$$
 
-### 3. Relative index
+### 3. Relative index and final session baseline
 
-The newest firmware **currently archived in this repository**, [V7](sketches/v7/v7.ino), uses provisional fixed endpoints of 59.250 lux and 60.600 lux for the positive mapping:
+Earlier firmware, including the [V7 source in the available repository snapshot](sketches/v7/v7.ino), used fixed endpoints of 59.250 and 60.600 lux:
 
-```text
-D = clamp(100 × (S − 59.250) / (60.600 − 59.250), 0, 100)
-```
+$$
+D_{\mathrm{fixed}}=\operatorname{clamp}\!\left(100\frac{S-59.250}{60.600-59.250},\,0,\,100\right)
+$$
 
-The fixed values are editable in `LOW_REFERENCE` and `HIGH_REFERENCE`. Results are locked until the next detected dish change or a requested remeasurement.
+During later tests, absolute light readings shifted after uploading the sketch, restarting the device or operating it for a prolonged period. However, the observed difference between the clean and dusty reference dishes in several development versions was often approximately **1 lux**. This empirical difference informed the final calibration setting; it is a relative scale, not a certified measurement accuracy.
 
-A subsequent development refinement uses a known clean dish at power-on to establish a session baseline `B`, with a provisional 1.3 lux full-scale difference:
+The final session-baseline approach uses the cleanest known reference dish at the start of every power-on session. Its first complete valid six-sample mean is stored as $B$. Subsequent samples are compared with this reference, using a nominal full-scale difference of $\Delta S_{\mathrm{ref}}=1.0\,\mathrm{lx}$:
 
-```text
-D = clamp(100 × (S − B) / 1.3, 0, 100)
-```
+$$
+D=\operatorname{clamp}\!\left(100\frac{S-B}{\Delta S_{\mathrm{ref}}},\,0,\,100\right)
+$$
 
-This addresses offsets already present at startup, but not drift occurring after calibration. **The session-baseline refinement and startup greeting are not yet included in the archived V7 source.** The first calibrated index is zero by definition; any simulated greeting value is not experimental evidence.
+For a 1.0 lux span, a corrected signal 0.5 lux above the baseline corresponds to an index of 50, and 1.0 lux above the baseline reaches 100. These are calculation examples, not experimental results. The baseline remains fixed during dish replacement and is reset only at restart. Each completed result is locked until the next detected dish change or requested remeasurement.
 
-See [Technical principles](docs/technical-principles.md) and the [archived firmware](sketches/v7/v7.ino). Earlier documentation describes historical reference values and optical materials; the final dish specification is transparent plastic.
+The first reference measurement is zero by definition. Any optional simulated startup value is a UI demonstration, not a sensor reading. The calibration reduces additive offsets present at startup but cannot eliminate drift occurring later in the session.
+
+**Firmware configuration:** the 1.0 lux calibration described here requires `DUST_SIGNAL_RANGE = 1.0f` in the session-baseline sketch. Confirm this parameter before uploading. The archived V7 linked above is the earlier fixed-reference implementation, not the session-baseline version.
+
+See [Technical principles](docs/technical-principles.md) and [V7 source](sketches/v7/v7.ino) for earlier implementation details. Historical notes may describe earlier reference values and glass samples; the final collection dish is transparent plastic.
 
 ## Hardware and electronics
 
-| Component | Quantity | Connection / function |
-| --- | ---: | --- |
-| Arduino Uno R3 | 1 | Main controller |
-| BH1750 light sensor | 1 | I²C, `0x23` |
-| Red illumination LED with 220 Ω resistor | 2 | D4, D5 |
-| SSD1306 OLED (128 × 64) | 1 | I²C, `0x3C` |
-| NeoPixel strip (8 pixels) | 1 | D6 through 330 Ω data resistor |
-| Compatible buzzer | 1 | D7 |
-| 3.7 V battery, MT3608 and switch | 1 set | Portable 5 V supply |
-| 5 µF capacitor | 1 | Supply filtering, as drawn in schematic |
-| Transparent plastic Petri dish | 2 recommended | Reference and sample |
-| Printed enclosure and mounts | 1 set | Shielding and positioning |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="43%" align="left">Component</th>
+      <th width="17%" align="right">Quantity</th>
+      <th width="40%" align="left">Connection / function</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">Arduino Uno R3</td>
+      <td align="right">1</td>
+      <td align="left">Main controller</td>
+    </tr>
+    <tr>
+      <td align="left">BH1750 light sensor</td>
+      <td align="right">1</td>
+      <td align="left">I²C, <code>0x23</code></td>
+    </tr>
+    <tr>
+      <td align="left">Red illumination LED with 220 Ω resistor</td>
+      <td align="right">2</td>
+      <td align="left">D4, D5</td>
+    </tr>
+    <tr>
+      <td align="left">SSD1306 OLED (128 × 64)</td>
+      <td align="right">1</td>
+      <td align="left">I²C, <code>0x3C</code></td>
+    </tr>
+    <tr>
+      <td align="left">NeoPixel strip (8 pixels)</td>
+      <td align="right">1</td>
+      <td align="left">D6 through 330 Ω data resistor</td>
+    </tr>
+    <tr>
+      <td align="left">Compatible buzzer</td>
+      <td align="right">1</td>
+      <td align="left">D7</td>
+    </tr>
+    <tr>
+      <td align="left">3.7 V battery, MT3608 and switch</td>
+      <td align="right">1 set</td>
+      <td align="left">Portable 5 V supply</td>
+    </tr>
+    <tr>
+      <td align="left">5 µF capacitor</td>
+      <td align="right">1</td>
+      <td align="left">Supply filtering, as drawn in schematic</td>
+    </tr>
+    <tr>
+      <td align="left">Transparent plastic Petri dish</td>
+      <td align="right">2 recommended</td>
+      <td align="left">Reference and sample</td>
+    </tr>
+    <tr>
+      <td align="left">Printed enclosure and mounts</td>
+      <td align="right">1 set</td>
+      <td align="left">Shielding and positioning</td>
+    </tr>
+  </tbody>
+</table>
 
 <p align="center">
   <img src="hardware/electronics/overall-schematic.jpg" width="420" alt="Original hand-drawn circuit schematic">
@@ -176,11 +257,22 @@ Files: [Electronics folder](hardware/electronics/) · [Circuit schematic](hardwa
 </p>
 <p align="center"><em>Final CAD assembly and exploded view.</em></p>
 
-The enclosure is a functional part of the sensing system. The hinged shields limit external light, the dish deck locates the sample, the optical platform supports the LEDs and sensor, and the lower chassis contains the electronics. The front panel carries the OLED and NeoPixels.
+The enclosure is a functional part of the sensing system. The hinged shields limit external light, the dish deck locates the sample, the optical platform supports the LEDs and sensor, and the lower chassis contains the electronics. The front panel carries the OLED and NeoPixels. Selected printed parts are bonded with adhesive, while screws secure other structural components during assembly. The combined fastening method holds the layers and mounts in place while retaining access to the removable sample and hinged covers.
 
-| Front view | Rear view and power switch |
-| :---: | :---: |
-| <img src="images/final/front-view.jpg" width="280" alt="Front view showing OLED and NeoPixels"> | <img src="images/final/rear-view.jpg" width="245" alt="Rear view showing power switch"> |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="50%" align="center">Front view</th>
+      <th width="50%" align="center">Rear view and power switch</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><img src="images/final/front-view.jpg" width="280" alt="Front view showing OLED and NeoPixels"></td>
+      <td align="center"><img src="images/final/rear-view.jpg" width="245" alt="Rear view showing power switch"></td>
+    </tr>
+  </tbody>
+</table>
 
 The design progressed from SolidWorks to Autodesk Fusion, followed by FDM fabrication using PrusaSlicer.
 
@@ -194,72 +286,212 @@ The design progressed from SolidWorks to Autodesk Fusion, followed by FDM fabric
 
 All seven archived 3MF projects contain the following common slicer settings. These describe the **saved project profiles**, not independently verified settings of every physical print.
 
-| Parameter | Saved configuration |
-| --- | --- |
-| Printer profile | Prusa CORE One |
-| Nozzle | 0.4 mm |
-| Filament profile | Prusament PLA @COREONE |
-| Layer height | 0.20 mm |
-| Infill | 15% |
-| Perimeters | 2 |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="40%" align="left">Parameter</th>
+      <th width="60%" align="left">Saved configuration</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">Printer profile</td>
+      <td align="left">Prusa CORE One</td>
+    </tr>
+    <tr>
+      <td align="left">Nozzle</td>
+      <td align="left">0.4 mm</td>
+    </tr>
+    <tr>
+      <td align="left">Filament profile</td>
+      <td align="left">Prusament PLA @COREONE</td>
+    </tr>
+    <tr>
+      <td align="left">Layer height</td>
+      <td align="left">0.20 mm</td>
+    </tr>
+    <tr>
+      <td align="left">Infill</td>
+      <td align="left">15%</td>
+    </tr>
+    <tr>
+      <td align="left">Perimeters</td>
+      <td align="left">2</td>
+    </tr>
+  </tbody>
+</table>
 
-| Printable component | 3MF project |
-| --- | --- |
-| Curved enclosure | [01-curved-enclosure.3mf](hardware/3d-printing/01-curved-enclosure.3mf) |
-| Dish deck | [02-dish-deck.3mf](hardware/3d-printing/02-dish-deck.3mf) |
-| Top wing | [03-top-wing.3mf](hardware/3d-printing/03-top-wing.3mf) |
-| Second layer | [04-second-layer.3mf](hardware/3d-printing/04-second-layer.3mf) |
-| Shutter | [05-shutter.3mf](hardware/3d-printing/05-shutter.3mf) |
-| LED tube | [06-led-tube.3mf](hardware/3d-printing/06-led-tube.3mf) |
-| Base | [07-base.3mf](hardware/3d-printing/07-base.3mf) |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="45%" align="left">Printable component</th>
+      <th width="55%" align="left">3MF project</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">Curved enclosure</td>
+      <td align="left"><a href="hardware/3d-printing/01-curved-enclosure.3mf">01-curved-enclosure.3mf</a></td>
+    </tr>
+    <tr>
+      <td align="left">Dish deck</td>
+      <td align="left"><a href="hardware/3d-printing/02-dish-deck.3mf">02-dish-deck.3mf</a></td>
+    </tr>
+    <tr>
+      <td align="left">Top wing</td>
+      <td align="left"><a href="hardware/3d-printing/03-top-wing.3mf">03-top-wing.3mf</a></td>
+    </tr>
+    <tr>
+      <td align="left">Second layer</td>
+      <td align="left"><a href="hardware/3d-printing/04-second-layer.3mf">04-second-layer.3mf</a></td>
+    </tr>
+    <tr>
+      <td align="left">Shutter</td>
+      <td align="left"><a href="hardware/3d-printing/05-shutter.3mf">05-shutter.3mf</a></td>
+    </tr>
+    <tr>
+      <td align="left">LED tube</td>
+      <td align="left"><a href="hardware/3d-printing/06-led-tube.3mf">06-led-tube.3mf</a></td>
+    </tr>
+    <tr>
+      <td align="left">Base</td>
+      <td align="left"><a href="hardware/3d-printing/07-base.3mf">07-base.3mf</a></td>
+    </tr>
+  </tbody>
+</table>
 
 See [3D printing settings](docs/3d-printing-settings.md) for fabrication guidance. Its suggested settings are starting points; the archived 3MF profiles above provide the saved configurations.
 
 ## Development process
 
-| Stage | Development | Firmware |
-| --- | --- | --- |
-| V1 | LDR, LED and NeoPixel sensing loop | [Source](sketches/v1/v1.ino) |
-| V2 | Added BH1750 and OLED | [Source](sketches/v2/v2.ino) |
-| V3 | Removed inconsistent LDR channel | [Source](sketches/v3/v3.ino) |
-| V4 | Dish-change detection and repeated readings | [Source](sketches/v4/v4.ino) |
-| V5 | Dual LEDs, buzzer and portable power | [Source](sketches/v5/v5.ino) |
-| V6 | Reinsertion stability and refined expressions | [Source](sketches/v6/v6.ino) |
-| V7 archive | Mean-based capture and richer emotional interaction | [Source](sketches/v7/v7.ino) |
+<p align="center">
+  <img src="images/concept-sketch.jpg" width="420" alt="Original hand-drawn concept exploration and feedback sketches">
+</p>
+<p align="center"><em>Early concept sketch exploring the form and emotional feedback.</em></p>
 
-The stages describe the design milestones; experimental version names and comments may differ. See [Design and development process](docs/design-process.md).
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="17%" align="left">Stage</th>
+      <th width="63%" align="left">Development</th>
+      <th width="20%" align="left">Firmware</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">V1</td>
+      <td align="left">LDR, LED and NeoPixel sensing loop</td>
+      <td align="left"><a href="sketches/v1/v1.ino">Source</a></td>
+    </tr>
+    <tr>
+      <td align="left">V2</td>
+      <td align="left">Added BH1750 and OLED</td>
+      <td align="left"><a href="sketches/v2/v2.ino">Source</a></td>
+    </tr>
+    <tr>
+      <td align="left">V3</td>
+      <td align="left">Removed inconsistent LDR channel</td>
+      <td align="left"><a href="sketches/v3/v3.ino">Source</a></td>
+    </tr>
+    <tr>
+      <td align="left">V4</td>
+      <td align="left">Dish-change detection and repeated readings</td>
+      <td align="left"><a href="sketches/v4/v4.ino">Source</a></td>
+    </tr>
+    <tr>
+      <td align="left">V5</td>
+      <td align="left">Dual LEDs, buzzer and portable power</td>
+      <td align="left"><a href="sketches/v5/v5.ino">Source</a></td>
+    </tr>
+    <tr>
+      <td align="left">V6</td>
+      <td align="left">Reinsertion stability and refined expressions</td>
+      <td align="left"><a href="sketches/v6/v6.ino">Source</a></td>
+    </tr>
+    <tr>
+      <td align="left">V7 archive</td>
+      <td align="left">Mean-based capture and richer emotional interaction</td>
+      <td align="left"><a href="sketches/v7/v7.ino">Source</a></td>
+    </tr>
+  </tbody>
+</table>
+
+The final refinement adds power-on clean-reference calibration and a startup greeting, replacing fixed absolute endpoints with a relative session baseline. The stages describe the design milestones; experimental version names and comments may differ. See [Design and development process](docs/design-process.md).
 
 ## Reproduction
 
 1. Open the [final Fusion model](hardware/3d-design/final/ladybug-shell-final.f3d) and [3MF projects](hardware/3d-printing/). Verify the profiles, orientations and part fit before printing.
-2. Assemble the dish holder, optical platform, light shields and lower enclosure. Maintain the LED–dish–sensor geometry.
+2. Assemble the dish holder, optical platform, light shields and lower enclosure. Use adhesive and screws where required by the assembly, keeping the shutters and removable dish free to move. Maintain the LED–dish–sensor geometry.
 3. Wire the components using the [electronics diagrams](hardware/electronics/).
 4. Install Arduino IDE, Arduino AVR Boards, Adafruit GFX, Adafruit SSD1306 and Adafruit NeoPixel, including dependencies. The BH1750 uses `Wire` directly.
-5. Open [v7.ino](sketches/v7/v7.ino), select Arduino Uno and upload. Set Serial Monitor to **115200 baud**. Send `R` to restart capture; `1`, `2` or `3` selects the illumination mode. Recheck the reference endpoints for the selected mode.
+5. Select Arduino Uno and upload the intended sketch. The [archived V7](sketches/v7/v7.ino) uses fixed references; send `R` to restart capture or `1`, `2` or `3` to select its illumination mode and verify the reference endpoints. For the final session-baseline firmware, check `DUST_SIGNAL_RANGE = 1.0f` and start with a known clean dish. Set Serial Monitor to **115200 baud** for diagnostics.
 6. Test clean and dusty samples repeatedly before standalone battery operation.
 
 Individual component checks: [LDR](tests/ldr_test/ldr_test.ino) · [Light sensor](tests/light_sensor_test/light_sensor_test.ino) · [NeoPixel](tests/neopixel_test.ino/neopixel_test.ino) · [OLED](tests/oled_test/oled_test.ino).
 
 ## Evaluation and limitations
 
-Early testing showed that combining LDR and BH1750 readings complicated interpretation, while changing illumination geometry affected optical contrast. Later development observations found that absolute corrected signals could drift even when clean–dust differences remained small. These observations motivated the session-baseline refinement.
+The final prototype still has several limitations. In development tests, the light-signal baseline could shift after uploading the Arduino sketch or restarting the device. A further offset was sometimes observed even after the device had been powered on for a long time. Session-based calibration reduces the initial offset but does not fully resolve drift during operation.
 
-The fixed holder, shielding and repeated measurements are intended to improve consistency, but repeatability, discrimination, battery stability and within-session drift still require quantitative validation. Plastic scratches, static charge, particle properties, dish placement and feedback-light interference may all affect the reading.
+Repeatability, clean–dust discrimination, battery-powered stability and within-session drift still require quantitative validation. Possible influences include scratches on the plastic dish, electrostatic attraction, particle size and composition, inconsistent dish placement and interference from the feedback lights. These are suspected contributors rather than experimentally isolated causes. Particle deposition and resuspension also vary with indoor conditions (Thatcher and Layton, 1995).
 
-The [tests folder](tests/) contains component-test sketches, not a complete quantitative dataset. Qualitative comparisons are documented in [Sensor and illumination comparison](docs/test-comparison.md). Future work includes controlled dust-load testing, improved reference stability and location-labelled measurement history.
+The [tests folder](tests/) in the available repository snapshot contains component-test sketches rather than a complete quantitative dataset. Qualitative comparisons are described in [Sensor and illumination comparison](docs/test-comparison.md).
+
+Future work will focus on improving reference stability, conducting controlled repeated measurements, developing richer facial expressions and adding location-labelled measurement history to compare dust accumulation over time.
 
 ## Repository guide
 
-| Directory | Contents |
-| --- | --- |
-| [docs/](docs/) | Four technical and development documents |
-| [hardware/](hardware/) | Electronics diagrams, CAD iterations and seven print projects |
-| [images/](images/) | Prototype photographs, concept sketch and diagrams |
-| [sketches/](sketches/) | Arduino firmware V1–V7 |
-| [tests/](tests/) | Four component-test sketches |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="28%" align="left">Directory</th>
+      <th width="72%" align="left">Contents</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left"><a href="docs/">docs/</a></td>
+      <td align="left">Four technical and development documents</td>
+    </tr>
+    <tr>
+      <td align="left"><a href="hardware/">hardware/</a></td>
+      <td align="left">Electronics diagrams, CAD iterations and seven print projects</td>
+    </tr>
+    <tr>
+      <td align="left"><a href="images/">images/</a></td>
+      <td align="left">Prototype photographs, concept sketch and diagrams</td>
+    </tr>
+    <tr>
+      <td align="left"><a href="sketches/">sketches/</a></td>
+      <td align="left">Arduino firmware V1–V7</td>
+    </tr>
+    <tr>
+      <td align="left"><a href="tests/">tests/</a></td>
+      <td align="left">Four component-test sketches</td>
+    </tr>
+  </tbody>
+</table>
 
 **Documentation:** [Design process](docs/design-process.md) · [Technical principles](docs/technical-principles.md) · [Test comparison](docs/test-comparison.md) · [3D printing settings](docs/3d-printing-settings.md).
 
+## References
+
+### Scholarly references
+
+- Lilienfeld, P. (1986). 'Optical detection of particle contamination on surfaces: A review'. *Aerosol Science and Technology*, 5(2), pp. 145–165. [https://doi.org/10.1080/02786828608959085](https://doi.org/10.1080/02786828608959085). — Optical scattering and surface-particle detection.
+- Ishii, H. and Ullmer, B. (1997). 'Tangible bits: Towards seamless interfaces between people, bits and atoms'. *Proceedings of CHI '97*, pp. 234–241. [https://doi.org/10.1145/258549.258715](https://doi.org/10.1145/258549.258715). — Physical interfaces and ambient information feedback.
+- Thatcher, T.L. and Layton, D.W. (1995). 'Deposition, resuspension, and penetration of particles within a residence'. *Atmospheric Environment*, 29(13), pp. 1487–1497. [https://doi.org/10.1016/1352-2310(95)00016-R](https://doi.org/10.1016/1352-2310(95)00016-R). — Indoor particle deposition and resuspension.
+
+### Technical references
+
+- ROHM Semiconductor (2010). *BH1750FVI: Digital 16-bit serial output type ambient light sensor IC*, datasheet. [Datasheet](https://www.mouser.com/datasheet/2/348/bh1750fvi-e-186247.pdf).
+- Arduino (n.d.). *Arduino UNO Rev3*. [Board documentation](https://docs.arduino.cc/hardware/uno-rev3/).
+- Adafruit (n.d.). *Adafruit GFX Library*, *Adafruit SSD1306* and *Adafruit NeoPixel*. [GFX](https://github.com/adafruit/Adafruit-GFX-Library) · [SSD1306](https://github.com/adafruit/Adafruit_SSD1306) · [NeoPixel](https://github.com/adafruit/Adafruit_NeoPixel).
+- Adafruit (n.d.). *Adafruit NeoPixel Überguide*. [Best practices](https://learn.adafruit.com/adafruit-neopixel-uberguide/best-practices).
+- Prusa Research (n.d.). *PrusaSlicer documentation*. [Prusa Knowledge Base](https://help.prusa3d.com/category/prusaslicer_204).
+
 ## Acknowledgements
 
-Technical resources include the ROHM BH1750FVI datasheet, Arduino Uno documentation, Adafruit display and NeoPixel libraries, and PrusaSlicer documentation. Generative AI assisted firmware revisions, documentation and conceptual illustrations. Illustrative graphics and UI demonstrations are distinguished from actual prototype photographs and experimental measurements. Further AI-use details are declared in the assessment report appendix.
+Generative AI was used to assist with code debugging, the documentation of testing and the creation of conceptual illustrations. Further details of AI use are declared in the appendix of the assessment report.
+
+<p align="center"><strong>Making the dust we overlook a little harder to ignore.</strong></p>
