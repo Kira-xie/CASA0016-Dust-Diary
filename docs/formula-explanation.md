@@ -1,8 +1,3 @@
-# Measurement and Calibration
-
-**Dust Diary · CASA0016 — Connected Sensor Systems · Jiahan Xie**
-
-[Project README](../README.md) · [Technical principles](technical-principles.md) · [Test comparison](test-comparison.md)
 
 ## 1. Optical measurement
 
