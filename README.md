@@ -46,21 +46,6 @@ Its core sensing technique is based on light reflection. Two red LEDs illuminate
 
 ## Interaction
 
-<table width="100%">
-  <thead>
-    <tr>
-      <th width="450" align="center">Closed optical chamber</th>
-      <th width="450" align="center">Open optical chamber</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="center"><img src="images/final/top-view-closed.jpg" width="340" alt="Top view with the covers closed"></td>
-      <td align="center"><img src="images/final/top-view-open.jpg" width="340" alt="Top view with the covers open"></td>
-    </tr>
-  </tbody>
-</table>
-
 1. Expose a clean collection dish at a chosen location and record the exposure time.
 2. With the session-baseline firmware, insert the cleanest known reference dish, close the light shields and switch on the device. The first complete valid measurement establishes the reference.
 3. Replace the reference with the collected sample and close the light shields.
