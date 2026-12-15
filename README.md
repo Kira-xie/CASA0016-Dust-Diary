@@ -36,8 +36,8 @@ Its core sensing technique is based on light reflection. Two red LEDs illuminate
 <table width="100%">
   <thead>
     <tr>
-      <th width="50%" align="center">Closed optical chamber</th>
-      <th width="50%" align="center">Open optical chamber</th>
+      <th width="450" align="center">Closed optical chamber</th>
+      <th width="450" align="center">Open optical chamber</th>
     </tr>
   </thead>
   <tbody>
@@ -67,24 +67,24 @@ The prototype uses a removable, circular **transparent plastic Petri dish, appro
 <table width="100%">
   <thead>
     <tr>
-      <th width="26%" align="left">Relative index</th>
-      <th width="49%" align="left">OLED message</th>
-      <th width="25%" align="left">NeoPixel</th>
+      <th width="215" align="left">Relative index</th>
+      <th width="470" align="left">OLED message</th>
+      <th width="215" align="left">NeoPixel</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td align="left">0 to below 25</td>
+      <td align="left">0 to &lt;25</td>
       <td align="left">Happy — So fresh!</td>
       <td align="left">🟢 Green</td>
     </tr>
     <tr>
-      <td align="left">25 to below 50</td>
+      <td align="left">25 to &lt;50</td>
       <td align="left">Confused — A little dusty...</td>
       <td align="left">🟡 Yellow</td>
     </tr>
     <tr>
-      <td align="left">50 to below 75</td>
+      <td align="left">50 to &lt;75</td>
       <td align="left">Uncomfortable — Achoo!</td>
       <td align="left">🟠 Orange</td>
     </tr>
@@ -122,64 +122,48 @@ Further reading: [Technical principles](docs/technical-principles.md) · [Sensor
 
 ## Measurement and calibration
 
+The final measurement process has three steps: remove background light, average valid samples and compare the result with a clean reference. The detailed derivation, sensor conversion, quality checks, historical fixed-reference algorithm and calibration examples are explained in [Measurement and calibration — full technical documentation](docs/measurement-and-calibration.md).
+
 ### 1. Ambient-light compensation
 
-Each optical sample uses an OFF–ON–OFF sequence. Background illuminance is estimated by linear interpolation at the LED-ON measurement time:
+Each sample uses an OFF–ON–OFF sequence. The ambient illuminance $A_i$ is estimated by interpolating the two LED-OFF readings. Subtracting it from the LED-ON reading gives the corrected signal for that sample:
 
 $$
-w_i = \operatorname{clamp}\!\left(\frac{t_{\mathrm{ON},i}-t_{\mathrm{OFF1},i}}{t_{\mathrm{OFF2},i}-t_{\mathrm{OFF1},i}},\,0,\,1\right)
+S_i = L_{\mathrm{ON},i} - A_i
 $$
 
-$$
-A_i = (1-w_i)L_{\mathrm{OFF1},i}+w_i L_{\mathrm{OFF2},i}
-$$
-
-$$
-S_i = L_{\mathrm{ON},i}-A_i
-$$
-
-Here, $L$ is illuminance in lux, $t$ is the measurement time, $A_i$ is estimated ambient illuminance and $S_i$ is the corrected optical signal for one sample. Invalid readings, saturation and excessive ambient variation are rejected. This compensates for slowly varying ambient light, but cannot remove all optical or power-related interference.
+Invalid readings, saturation and excessive ambient variation are rejected.
 
 ### 2. Repeated measurements
 
-Three rounds of two valid samples produce the mean corrected signal before index mapping:
+Three rounds of two valid samples produce the mean corrected signal $S$:
 
 $$
 S = \frac{1}{6}\sum_{i=1}^{6} S_i
 $$
 
-### 3. Relative index and final session baseline
+### 3. Final session-based calibration
 
-Earlier firmware, including the [V7 source in the available repository snapshot](sketches/v7/v7.ino), used fixed endpoints of 59.250 and 60.600 lux:
-
-$$
-D_{\mathrm{fixed}}=\operatorname{clamp}\!\left(100\frac{S-59.250}{60.600-59.250},\,0,\,100\right)
-$$
-
-During later tests, absolute light readings shifted after uploading the sketch, restarting the device or operating it for a prolonged period. However, the observed difference between the clean and dusty reference dishes in several development versions was often approximately **1 lux**. This empirical difference informed the final calibration setting; it is a relative scale, not a certified measurement accuracy.
-
-The final session-baseline approach uses the cleanest known reference dish at the start of every power-on session. Its first complete valid six-sample mean is stored as $B$. Subsequent samples are compared with this reference, using a nominal full-scale difference of $\Delta S_{\mathrm{ref}}=1.0\,\mathrm{lx}$:
+At each power-on, the first complete measurement of the cleanest known reference dish defines the session baseline $B$. Subsequent dishes are compared with this baseline using a nominal full-scale difference of **1.0 lux**, selected from the approximately 1 lux separation observed between clean and dusty reference dishes during earlier development tests.
 
 $$
-D=\operatorname{clamp}\!\left(100\frac{S-B}{\Delta S_{\mathrm{ref}}},\,0,\,100\right)
+D = \min(100, \max(0, 100\frac{S-B}{\Delta S_{\mathrm{ref}}}))
 $$
 
-For a 1.0 lux span, a corrected signal 0.5 lux above the baseline corresponds to an index of 50, and 1.0 lux above the baseline reaches 100. These are calculation examples, not experimental results. The baseline remains fixed during dish replacement and is reset only at restart. Each completed result is locked until the next detected dish change or requested remeasurement.
+Here, the reference span is 1.0 lux and $D$ is the relative dust index (0–100). A difference of 0.5 lux corresponds to an index of 50; 1.0 lux reaches 100. The baseline is retained until restart, and the result is locked until the next detected dish change or requested remeasurement. This approach compensates for an initial offset but not subsequent within-session drift. The measured reference index is zero by definition; any optional simulated startup value is a UI demonstration, not a measurement.
 
-The first reference measurement is zero by definition. Any optional simulated startup value is a UI demonstration, not a sensor reading. The calibration reduces additive offsets present at startup but cannot eliminate drift occurring later in the session.
+**Firmware note:** the archived [V7 sketch](sketches/v7/v7.ino) uses fixed reference endpoints. The final session-baseline method described here requires `DUST_SIGNAL_RANGE = 1.0f`; confirm the setting in the sketch actually uploaded to the device. The last available local session-baseline source uses 1.3 lux, and the final 1.0 lux configuration is not verified in the archived repository snapshot.
 
-**Firmware configuration:** the 1.0 lux calibration described here requires `DUST_SIGNAL_RANGE = 1.0f` in the session-baseline sketch. Confirm this parameter before uploading. The archived V7 linked above is the earlier fixed-reference implementation, not the session-baseline version.
-
-See [Technical principles](docs/technical-principles.md) and [V7 source](sketches/v7/v7.ino) for earlier implementation details. Historical notes may describe earlier reference values and glass samples; the final collection dish is transparent plastic.
+[Full calculation and calibration documentation](docs/measurement-and-calibration.md) · [Earlier technical principles](docs/technical-principles.md)
 
 ## Hardware and electronics
 
 <table width="100%">
   <thead>
     <tr>
-      <th width="43%" align="left">Component</th>
-      <th width="17%" align="right">Quantity</th>
-      <th width="40%" align="left">Connection / function</th>
+      <th width="390" align="left">Component</th>
+      <th width="150" align="right">Quantity</th>
+      <th width="360" align="left">Connection / function</th>
     </tr>
   </thead>
   <tbody>
@@ -262,8 +246,8 @@ The enclosure is a functional part of the sensing system. The hinged shields lim
 <table width="100%">
   <thead>
     <tr>
-      <th width="50%" align="center">Front view</th>
-      <th width="50%" align="center">Rear view and power switch</th>
+      <th width="450" align="center">Front view</th>
+      <th width="450" align="center">Rear view and power switch</th>
     </tr>
   </thead>
   <tbody>
@@ -289,8 +273,8 @@ All seven archived 3MF projects contain the following common slicer settings. Th
 <table width="100%">
   <thead>
     <tr>
-      <th width="40%" align="left">Parameter</th>
-      <th width="60%" align="left">Saved configuration</th>
+      <th width="340" align="left">Parameter</th>
+      <th width="560" align="left">Saved configuration</th>
     </tr>
   </thead>
   <tbody>
@@ -324,8 +308,8 @@ All seven archived 3MF projects contain the following common slicer settings. Th
 <table width="100%">
   <thead>
     <tr>
-      <th width="45%" align="left">Printable component</th>
-      <th width="55%" align="left">3MF project</th>
+      <th width="360" align="left">Printable component</th>
+      <th width="540" align="left">3MF project</th>
     </tr>
   </thead>
   <tbody>
@@ -372,9 +356,9 @@ See [3D printing settings](docs/3d-printing-settings.md) for fabrication guidanc
 <table width="100%">
   <thead>
     <tr>
-      <th width="17%" align="left">Stage</th>
-      <th width="63%" align="left">Development</th>
-      <th width="20%" align="left">Firmware</th>
+      <th width="150" align="left">Stage</th>
+      <th width="590" align="left">Development</th>
+      <th width="160" align="left">Firmware</th>
     </tr>
   </thead>
   <tbody>
@@ -444,14 +428,14 @@ Future work will focus on improving reference stability, conducting controlled r
 <table width="100%">
   <thead>
     <tr>
-      <th width="28%" align="left">Directory</th>
-      <th width="72%" align="left">Contents</th>
+      <th width="240" align="left">Directory</th>
+      <th width="660" align="left">Contents</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td align="left"><a href="docs/">docs/</a></td>
-      <td align="left">Four technical and development documents</td>
+      <td align="left">Technical principles, calibration, design process, testing and printing settings</td>
     </tr>
     <tr>
       <td align="left"><a href="hardware/">hardware/</a></td>
@@ -472,7 +456,7 @@ Future work will focus on improving reference stability, conducting controlled r
   </tbody>
 </table>
 
-**Documentation:** [Design process](docs/design-process.md) · [Technical principles](docs/technical-principles.md) · [Test comparison](docs/test-comparison.md) · [3D printing settings](docs/3d-printing-settings.md).
+**Documentation:** [Design process](docs/design-process.md) · [Technical principles](docs/technical-principles.md) · [Measurement and calibration](docs/measurement-and-calibration.md) · [Test comparison](docs/test-comparison.md) · [3D printing settings](docs/3d-printing-settings.md).
 
 ## References
 
