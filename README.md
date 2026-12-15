@@ -21,6 +21,20 @@ MSc Connected Environments · University College London · 2026</p>
   <a href="#reproduction">Reproduction</a>
 </p>
 
+<h2 align="center">Final Demonstration</h2>
+
+<p align="center">
+  The video demonstrates the complete interaction,
+  from startup calibration and dust measurement
+  to emotional feedback and cleaning celebration.
+</p>
+
+<p align="center">
+  <a href="https://github.com/Kira-xie/CASA0016-Dust-Diary/releases/tag/v1.0.0">
+    <img src="https://img.shields.io/badge/Watch-Final%20Demonstration-C62828?style=for-the-badge&logo=youtube&logoColor=white">
+  </a>
+</p>
+
 ---
 
 ## Project overview
