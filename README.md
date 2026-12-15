@@ -4,10 +4,13 @@
 MSc Connected Environments · University College London · 2026</p>
 
 <p align="center">
-  <img src="images/final/overall-view-1.jpg" width="360" alt="Final red and black ladybird prototype with the light shields closed">
-  <img src="images/final/overall-view-2.jpg" width="360" alt="Final prototype with its light shields open">
+  <img src="images/final/overall-view-1.jpg" width="48.4%" alt="Final prototype with the light shields closed">
+  <img src="images/final/overall-view-2.jpg" width="49.5%" alt="Final prototype with the light shields open">
 </p>
-<p align="center"><em>Final physical prototype — closed for measurement and open for sample access.</em></p>
+
+<p align="center">
+  <em>Final physical prototype — closed for measurement and open for sample access.</em>
+</p>
 
 <p align="center">
   <a href="#interaction">Interaction</a> ·
@@ -200,11 +203,6 @@ See [3D printing settings](docs/3d-printing-settings.md) for fabrication guidanc
 
 ## Development process
 
-<p align="center">
-  <img src="images/concept-sketch.jpg" width="420" alt="Original hand-drawn concept exploration and feedback sketches">
-</p>
-<p align="center"><em>Early concept sketch exploring the form and emotional feedback.</em></p>
-
 | Stage | Development | Firmware |
 | --- | --- | --- |
 | V1 | LDR, LED and NeoPixel sensing loop | [Source](sketches/v1/v1.ino) |
@@ -251,5 +249,3 @@ The [tests folder](tests/) contains component-test sketches, not a complete quan
 ## Acknowledgements
 
 Technical resources include the ROHM BH1750FVI datasheet, Arduino Uno documentation, Adafruit display and NeoPixel libraries, and PrusaSlicer documentation. Generative AI assisted firmware revisions, documentation and conceptual illustrations. Illustrative graphics and UI demonstrations are distinguished from actual prototype photographs and experimental measurements. Further AI-use details are declared in the assessment report appendix.
-
-<p align="center"><strong>Making the dust we overlook a little harder to ignore.</strong></p>
