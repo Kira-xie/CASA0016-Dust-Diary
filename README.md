@@ -21,7 +21,20 @@ MSc Connected Environments · University College London · 2026</p>
 
 ---
 
-<p align="center"><strong>Final demonstration</strong> · <a href="https://github.com/Kira-xie/CASA0016-Dust-Diary/releases/tag/v1.0.0">View the video release (v1.0.0)</a></p>
+<h2 align="center">Final Demonstration</h2>
+
+<p align="center">
+  The video demonstrates the complete interaction,
+  from startup calibration and dust measurement
+  to emotional feedback and cleaning celebration.
+</p>
+
+<p align="center">
+  <a href="https://github.com/Kira-xie/CASA0016-Dust-Diary/releases/tag/v1.0.0">
+    <img src="https://img.shields.io/badge/Watch-Final%20Demonstration-C62828?style=for-the-badge&logo=youtube&logoColor=white">
+  </a>
+</p>
+
 
 ## Project overview
 
@@ -154,7 +167,7 @@ Here, the reference span is 1.0 lux and $D$ is the relative dust index (0–100)
 
 **Firmware note:** the archived [V7 sketch](sketches/v7/v7.ino) uses fixed reference endpoints. The final session-baseline method described here requires `DUST_SIGNAL_RANGE = 1.0f`; confirm the setting in the sketch actually uploaded to the device. The last available local session-baseline source uses 1.3 lux, and the final 1.0 lux configuration is not verified in the archived repository snapshot.
 
-[Full calculation and calibration documentation](docs/measurement-and-calibration.md) · [Earlier technical principles](docs/technical-principles.md)
+[Full calculation and calibration documentation](docs/formula-explanation.md) · [Earlier technical principles](docs/technical-principles.md)
 
 ## Hardware and electronics
 
@@ -260,7 +273,7 @@ The enclosure is a functional part of the sensing system. The hinged shields lim
 
 The design progressed from SolidWorks to Autodesk Fusion, followed by FDM fabrication using PrusaSlicer.
 
-### CAD and printing files
+### 3d design and printing files
 
 - [Final editable Fusion model (.f3d)](hardware/3d-design/final/ladybug-shell-final.f3d)
 - [Earlier CAD iterations](hardware/3d-design/)
@@ -347,11 +360,6 @@ All seven archived 3MF projects contain the following common slicer settings. Th
 See [3D printing settings](docs/3d-printing-settings.md) for fabrication guidance. Its suggested settings are starting points; the archived 3MF profiles above provide the saved configurations.
 
 ## Development process
-
-<p align="center">
-  <img src="images/concept-sketch.jpg" width="420" alt="Original hand-drawn concept exploration and feedback sketches">
-</p>
-<p align="center"><em>Early concept sketch exploring the form and emotional feedback.</em></p>
 
 <table width="100%">
   <thead>
@@ -460,14 +468,9 @@ Future work will focus on improving reference stability, conducting controlled r
 
 ## References
 
-### Scholarly references
-
 - Lilienfeld, P. (1986). 'Optical detection of particle contamination on surfaces: A review'. *Aerosol Science and Technology*, 5(2), pp. 145–165. [https://doi.org/10.1080/02786828608959085](https://doi.org/10.1080/02786828608959085). — Optical scattering and surface-particle detection.
 - Ishii, H. and Ullmer, B. (1997). 'Tangible bits: Towards seamless interfaces between people, bits and atoms'. *Proceedings of CHI '97*, pp. 234–241. [https://doi.org/10.1145/258549.258715](https://doi.org/10.1145/258549.258715). — Physical interfaces and ambient information feedback.
 - Thatcher, T.L. and Layton, D.W. (1995). 'Deposition, resuspension, and penetration of particles within a residence'. *Atmospheric Environment*, 29(13), pp. 1487–1497. [https://doi.org/10.1016/1352-2310(95)00016-R](https://doi.org/10.1016/1352-2310(95)00016-R). — Indoor particle deposition and resuspension.
-
-### Technical references
-
 - ROHM Semiconductor (2010). *BH1750FVI: Digital 16-bit serial output type ambient light sensor IC*, datasheet. [Datasheet](https://www.mouser.com/datasheet/2/348/bh1750fvi-e-186247.pdf).
 - Arduino (n.d.). *Arduino UNO Rev3*. [Board documentation](https://docs.arduino.cc/hardware/uno-rev3/).
 - Adafruit (n.d.). *Adafruit GFX Library*, *Adafruit SSD1306* and *Adafruit NeoPixel*. [GFX](https://github.com/adafruit/Adafruit-GFX-Library) · [SSD1306](https://github.com/adafruit/Adafruit_SSD1306) · [NeoPixel](https://github.com/adafruit/Adafruit_NeoPixel).
@@ -477,5 +480,3 @@ Future work will focus on improving reference stability, conducting controlled r
 ## Acknowledgements
 
 Generative AI was used to assist with code debugging, the documentation of testing and the creation of conceptual illustrations. Further details of AI use are declared in the appendix of the assessment report.
-
-<p align="center"><strong>Making the dust we overlook a little harder to ignore.</strong></p>
