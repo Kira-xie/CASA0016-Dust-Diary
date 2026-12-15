@@ -1,188 +1,84 @@
-## 1. Measurement scope and firmware versions
+# Measurement and Calibration
 
-Dust Diary uses two red illumination LEDs and a central BH1750 light sensor to detect light redirected by a removable transparent plastic Petri dish. Its output is a relative optical index (0–100), not a measurement of dust mass, particle concentration or airborne PM2.5. The positive mapping is specific to the optical geometry and reference samples.
+**Dust Diary · CASA0016 — Connected Sensor Systems · Jiahan Xie**
 
-This document separates two implementations:
+[Project README](../README.md) · [Technical principles](technical-principles.md) · [Test comparison](test-comparison.md)
 
-- **Archived V7:** the [repository source](../sketches/v7/v7.ino) uses fixed endpoints of 59.250 and 60.600 lux with three rounds of two valid samples.
-- **Final session-baseline approach:** the first complete measurement after startup sets a clean reference for the rest of the session. The intended final span is 1.0 lux, based on the approximately 1 lux separation observed across earlier development tests. The last available local session-baseline sketch uses 1.3 lux; the 1.0 lux setting should be confirmed in the actual uploaded firmware. No final-code link is included because that file is not present in the available repository snapshot.
+## 1. Optical measurement
 
-The following derivations use the shared acquisition method and explicitly identify the version-specific mapping. Older technical notes may describe earlier calibration endpoints or glass samples; the final collection dish is plastic.
+Two red LEDs illuminate a transparent plastic Petri dish. A central BH1750 measures redirected light. In this optical arrangement, a higher corrected signal is mapped to a higher relative dust index (0–100), rather than dust mass or airborne PM2.5.
 
-## 2. BH1750 raw reading conversion
-
-The inspected sketches use BH1750 one-time high-resolution mode 2 (`0x21`) with measurement-time register `MTREG = 254`. The firmware converts the unsigned raw count $r$ to an illuminance reading $L$ using its sensor quantum $q$:
+The inspected firmware uses BH1750 one-time high-resolution mode 2 (`0x21`) with `MTREG = 254`. The raw count $r$ is converted to illuminance $L$ (lux):
 
 $$
-q = \frac{69}{2.4M}
+L = r\frac{69}{2.4M},\qquad M=254
+$$
+
+The nominal conversion factor is approximately 0.1132 lux per count; this is not the accuracy of the complete sensing system.
+
+## 2. Ambient-light compensation
+
+Each sample follows an **OFF–ON–OFF** sequence. The two LED-OFF readings estimate background illumination at the LED-ON measurement time using linear interpolation:
+
+$$
+w_i=\min(1,\max(0,\frac{t_{\mathrm{ON},i}-t_{\mathrm{OFF1},i}}{t_{\mathrm{OFF2},i}-t_{\mathrm{OFF1},i}}))
+$$
+
+If the denominator is zero, the firmware uses $w_i=0.5$.
+
+$$
+A_i=(1-w_i)L_{\mathrm{OFF1},i}+w_iL_{\mathrm{OFF2},i}
 $$
 
 $$
-L = rq
+S_i=L_{\mathrm{ON},i}-A_i
 $$
 
-Here $M$ is the measurement-time register setting. At $M=254$, the nominal conversion factor is approximately 0.1132 lux per raw count. This conversion factor describes numerical quantisation in the firmware, not the absolute measurement accuracy or precision of the complete optical system. In particular, red illumination and the sensing geometry affect the optical response.
+Here $A_i$ is the estimated background and $S_i$ is the corrected optical signal. Samples with excessive ambient variation (above 0.35 lux), I²C errors, saturation or abnormal negative signals are rejected.
 
-## 3. Ambient-light compensation
+## 3. Repeated measurements
 
-For each sample, the firmware acquires a fresh sequence of three readings:
-
-| Reading | Illumination | Purpose |
-| --- | --- | --- |
-| OFF1 | Both detection LEDs off | Background before illumination |
-| ON | Detection LEDs on | Background plus active optical response |
-| OFF2 | Both detection LEDs off | Background after illumination |
-
-The timestamps $t_{\mathrm{OFF1},i}$, $t_{\mathrm{ON},i}$ and $t_{\mathrm{OFF2},i}$ correspond to the recorded measurement start times for sample $i$. The estimated background at the ON timestamp is calculated by linear interpolation.
-
-### 3.1 Time-weighted interpolation
-
-When the elapsed time between the two OFF readings is non-zero, the interpolation weight is:
+Three rounds of two valid samples produce the mean corrected signal:
 
 $$
-w_i = \min(1, \max(0, \frac{t_{\mathrm{ON},i}-t_{\mathrm{OFF1},i}}{t_{\mathrm{OFF2},i}-t_{\mathrm{OFF1},i}}))
+S=\frac{1}{6}\sum_{i=1}^{6}S_i
 $$
 
-The firmware uses $w_i=0.5$ if the denominator is zero. Bounding the weight between 0 and 1 prevents extrapolation.
+The firmware averages signals before calculating the index. Averaging reduces short-term random variation but does not remove systematic drift.
 
-The estimated ambient illuminance is:
+## 4. Session-based calibration
 
-$$
-A_i = (1-w_i)L_{\mathrm{OFF1},i}+w_iL_{\mathrm{OFF2},i}
-$$
+The [archived V7 firmware](../sketches/v7/v7.ino) used fixed endpoints of 59.250 and 60.600 lux. Development tests showed that absolute signals could drift after uploading or restarting the Arduino, while the clean-to-dusty difference was often approximately 1 lux.
 
-When the sampling times are symmetric, the weight is 0.5 and this reduces to the simple mean of the two OFF readings.
-
-### 3.2 Corrected optical signal
+The final approach uses a known clean dish at startup. Its first complete six-sample mean establishes the baseline:
 
 $$
-S_i = L_{\mathrm{ON},i}-A_i
+B=S_{\mathrm{clean}}
 $$
 
-$S_i$ is the corrected response in lux for one accepted sample. It may include reflections from the dish, particles and the enclosure, as well as residual direct light leakage. Background subtraction does not separate those contributions.
-
-**Illustrative example, not recorded experimental data:** if OFF1 = 0.10 lux, ON = 60.15 lux and OFF2 = 0.20 lux, with symmetric timing, the estimated background is 0.15 lux and the corrected response is 60.00 lux.
-
-## 4. Sample quality and dish-change detection
-
-The difference between the two OFF readings provides a short-term ambient variation check:
+Subsequent samples are compared with this baseline:
 
 $$
-V_i = |L_{\mathrm{OFF2},i}-L_{\mathrm{OFF1},i}|
+D=\min(100,\max(0,100\frac{S-B}{\Delta S_{\mathrm{ref}}}))
 $$
 
-The inspected session-baseline source and archived V7 use `MAX_AMBIENT_DRIFT = 0.35f`. A sample with variation above 0.35 lux is rejected. Other quality checks include failed I²C readings, raw counts at or above 65,530 (treated as saturation), and a corrected signal below minus two sensor quanta. These are firmware acceptance criteria, not experimentally established dust classification thresholds.
+Here $D$ is the relative dust index and the intended final full-scale difference is $\Delta S_{\mathrm{ref}}=1.0$ lux, selected from earlier development observations.
 
-The OFF readings also provide an ambient peak used to infer whether the optical cover is open:
+**Calculated example (not experimental data):**
 
-$$
-P_i = \max(L_{\mathrm{OFF1},i}, L_{\mathrm{OFF2},i})
-$$
-
-With both OFF readings available, this is the peak used by the session-baseline sketch. Its configured opening threshold is 2.0 lux, and the closing threshold is 0.35 lux during dish-change handling. The reconstructed session-baseline sketch also waits for the normal 1,000 ms post-closure settling interval before accepting another sample. This is not an added startup warm-up.
-
-A detected dish change or excessive ambient variation clears the current capture in the session-baseline implementation. Other invalid readings clear the incomplete round. Completed rounds may be retained after an ordinary sensor fault; discarded incomplete samples do not contribute to the final six-sample mean.
-
-The cover state is inferred optically rather than directly measured by a mechanical switch. Its reliability therefore depends on external light conditions and enclosure shielding.
-
-## 5. Repeated measurements and mean signal
-
-The firmware accepts two valid samples per round and three completed rounds per result. For round $j$, the mean is:
-
-$$
-R_j = \frac{S_{2j-1}+S_{2j}}{2}
-$$
-
-The final corrected signal is the mean of the three round means:
-
-$$
-S = \frac{R_1+R_2+R_3}{3}
-$$
-
-With two samples per round, this is equivalent to:
-
-$$
-S = \frac{1}{6}\sum_{i=1}^{6} S_i
-$$
-
-The index is calculated **after** averaging the corrected signals. The firmware does not average six individually clipped dust indices. Averaging helps reduce short-term random variation but cannot remove a systematic offset shared by all samples.
-
-## 6. Historical fixed-reference mapping (archived V7)
-
-In the archived V7 source, `HIGHER_SIGNAL_MORE_DUST = true` selects the positive mapping. The provisional low and high endpoints are 59.250 and 60.600 lux respectively.
-
-$$
-D_{\mathrm{fixed}} = \min(100, \max(0, 100\frac{S-59.250}{60.600-59.250}))
-$$
-
-The fixed span is 1.350 lux. The clean reference maps to zero and the high reference maps to 100. Values outside the interval are clipped to the valid index range.
-
-Development observations showed that the absolute signal could shift after uploading the sketch, restarting the device or leaving it powered on. The observed clean-to-dusty separation was often around 1 lux. Fixed endpoints could therefore become unsuitable when the entire optical response shifted.
-
-## 7. Final session-baseline calibration
-
-### 7.1 Establishing the baseline
-
-A known clean reference dish must be placed in the closed chamber before the device is switched on. The first complete valid six-sample mean defines the baseline:
-
-$$
-B = S_{\mathrm{clean}}
-$$
-
-The baseline is kept in memory and must not be reset when a new dish is inserted or when remeasurement is requested with the serial command `R`. Restarting the Arduino clears it. There is no automatic assumption that a later sample is clean, and no continuous baseline tracking.
-
-### 7.2 Relative dust index
-
-The signal difference for a new sample is:
-
-$$
-\Delta S = S-B
-$$
-
-The intended final mapping uses a full-scale difference of 1.0 lux, selected from the approximate separation observed in earlier tests. Denote this reference span by $\Delta S_{\mathrm{ref}}$.
-
-$$
-D = \min(100, \max(0, 100\frac{\Delta S}{\Delta S_{\mathrm{ref}}}))
-$$
-
-The equivalent implementation for the intended positive mapping is:
-
-```cpp
-constexpr float DUST_SIGNAL_RANGE = 1.0f;
-float delta = signal - sessionBaseline;
-float index = constrain(100.0f * delta / DUST_SIGNAL_RANGE, 0.0f, 100.0f);
-```
-
-This fragment illustrates the requested configuration; it is not a replacement for the complete firmware. The available local session-baseline sketch has `DUST_SIGNAL_RANGE = 1.3f`, so the final flashed sketch should be checked for consistency with the documented 1.0 lux range.
-
-### 7.3 Worked examples
-
-The examples below assume a startup baseline of 60.00 lux and a full-scale difference of 1.0 lux. They are calculated examples, not experimental observations.
-
-| Corrected signal (lux) | Difference from baseline (lux) | Relative index |
+| Baseline (lux) | Sample signal (lux) | Dust index |
 | ---: | ---: | ---: |
-| 59.90 | -0.10 | 0 |
-| 60.00 | 0.00 | 0 |
-| 60.25 | 0.25 | 25 |
-| 60.50 | 0.50 | 50 |
-| 60.75 | 0.75 | 75 |
-| 61.00 | 1.00 | 100 |
-| 61.20 | 1.20 | 100 |
+| 60.00 | 60.00 | 0 |
+| 60.00 | 60.25 | 25 |
+| 60.00 | 60.50 | 50 |
+| 60.00 | 61.00 | 100 |
 
-The measured startup index is exactly zero by definition. An optional random 0–5 startup display in the local UI-demo variant is explicitly cosmetic and is not used in the measurement calculation, calibration or recorded experimental results.
+The baseline remains unchanged during dish replacement and remeasurement. Each result is locked until the next measurement. Restarting the Arduino establishes a new baseline. The measured startup index is zero by definition; optional random UI-demo values are cosmetic only.
 
-## 8. Baseline drift and uncertainty
+> Firmware note: the last inspected session-baseline sketch uses 1.3 lux. Confirm that `DUST_SIGNAL_RANGE` is set to `1.0f` in the final uploaded sketch.
 
-The session reference compensates for an additive offset that is already present when the clean dish is measured. If the optical response changes after calibration, the same shift remains in the calculated difference. For example, a further additive drift of 0.10 lux produces an index error of 10 points at a 1.0 lux span, before clipping. An increase or decrease in illumination gain is also not automatically corrected by a single baseline.
+## 5. Limitations
 
-Possible contributors include plastic scratches, electrostatic attraction, particle properties, dish positioning, light-source and power variation, and feedback-light interference. These are hypotheses rather than experimentally isolated causes.
+Startup calibration compensates for additive offsets present at the time of calibration, not subsequent drift or changes in illumination gain. At a 1.0 lux span, a further 0.10 lux offset causes a 10-point index error before clipping. Plastic scratches, electrostatic attraction, particle properties, dish placement, power variation and feedback-light interference are possible contributors.
 
-The 1.0 lux reference span is an empirical scaling choice, not a certified accuracy or universal relationship between lux and dust mass. A displayed 100 means the selected upper reference has been reached or exceeded; it does not imply complete dust coverage.
-
-## 9. Result locking and experimental validation
-
-Once the final mean is accepted, the firmware locks the index and updates the OLED, NeoPixel colours and sound. A subsequent detected dish change or requested remeasurement starts a new capture without changing the session baseline. The sensor can still monitor the chamber while the displayed result is locked.
-
-For future quantitative validation, record the actual clean baseline, individual corrected samples, three round means, final mean, relative difference, measured index, time since startup, sample identity, illumination mode and power source. Test repeated insertions, matched clean/dusty pairs, multiple power cycles and extended battery-powered sessions. Keep illustrative examples and UI-demo values separate from recorded measurements.
-
-See [test comparison](test-comparison.md) for earlier qualitative experiments and the [tests folder](../tests/) for archived component-test sketches. Scholarly and technical references are listed in the [project README](../README.md#references).
+Repeatability, clean–dust discrimination and battery-powered stability require further quantitative validation. The 1.0 lux span is an empirical scaling choice, not a certified accuracy or a measure of dust coverage.
