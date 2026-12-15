@@ -1,6 +1,6 @@
 <h1 align="center">Dust Diary</h1>
 <p align="center"><strong>A little companion for the dust we usually overlook.</strong></p>
-<p align="center">Jiahan Xie · CASA0016 — Connected Sensor Systems<br>
+<p align="center">Jiahan Xie · CASA0016 — Making, Designing and Building Connected Sensor Systems<br>
 MSc Connected Environments · University College London · 2026</p>
 
 <p align="center">
